@@ -1,0 +1,12 @@
+import Image from 'next/image'
+import { Eyebrow } from '@/components/site-sections'
+import { ContactForm } from '@/components/contact-form'
+import { getPublishedProjects } from '@/lib/cms'
+export const metadata = { title: 'Contact Us', description: 'Contact Sree Avani Properties to ask about projects or request a site visit in Telangana.' }
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ interest?: string }> }) {
+  const { interest = '' } = await searchParams
+  const projects = await getPublishedProjects()
+  const projectNames = projects.map((project) => project.title)
+  const safeInterest = [...projectNames, 'Site Visit', 'General Enquiry'].includes(interest) ? interest : ''
+  return <main><section className="page-photo-hero contact-photo-hero"><Image src="/community-park.png" alt="Illustrative landscaped community park" fill priority sizes="100vw" /><div className="shell page-photo-copy"><Eyebrow>LET’S TALK</Eyebrow><h1>Let’s talk about your <em>property goals.</em></h1><p>Share a few details and tell us what you’d like to know. Contact information and office details will be added once verified.</p></div></section><section className="content-section"><div className="shell contact-grid"><aside className="contact-card"><h2>Contact information</h2><div className="contact-row"><strong>Company</strong><span>Sree Avani Properties</span></div><div className="contact-row"><strong>Phone / WhatsApp</strong><span>To be updated</span></div><div className="contact-row"><strong>Email</strong><span>To be updated</span></div><div className="contact-row"><strong>Office address</strong><span>To be updated</span></div><div className="contact-row"><strong>Cities served</strong><span>Hyderabad, Telangana and surrounding regions</span></div><p className="warning-note" style={{ marginTop: 18 }}>Replace all contact placeholders with verified business information before launch.</p></aside><div><h2 style={{ marginTop: 0, fontFamily: 'Georgia, serif', fontWeight: 500, fontSize: 29 }}>Send us an enquiry</h2><ContactForm initialInterest={safeInterest} projectNames={projectNames} /></div></div></section><section className="section section-muted"><div className="shell"><div className="section-heading"><p className="eyebrow"><span />FIND OUR OFFICE</p><h2>Visit our <em>office.</em></h2></div><div className="map-placeholder"><div><p>Map embed and verified office location to be added.</p></div></div></div></section></main>
+}
